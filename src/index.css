@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper-bg: #FFFEF3;
+    --ink: #2d2d2d;
+    --dot-color: #E0E8FA;
+    --pink-accent: #EF3D8B;
+    --blue-accent: #61D0F0;
+    --yellow-accent: #FFE26F;
+    --green-accent: #B5ED79;
+  }
+
+  html {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+    font-size: 16px;
+    color: #2d2d2d;
+    background-color: #FFFEF3;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: #FFFEF3;
+    background-image: radial-gradient(#E0E8FA 1.2px, transparent 1.2px);
+    background-size: 24px 24px;
+    color: #2d2d2d;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Kalam', cursive, sans-serif;
+    font-weight: 700;
+    color: #2d2d2d;
+    text-wrap: balance;
+  }
+
+  .font-body {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Hand-drawn keyframe animations */
+@keyframes sketch-bounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+@keyframes sketch-jiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+  75% { transform: rotate(-0.8deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes stamp-slam {
+  0% {
+    opacity: 0;
+    transform: scale(2.2) rotate(-18deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.92) rotate(-7deg);
+  }
+  85% {
+    transform: scale(1.04) rotate(-9deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sketch-bounce {
+  animation: sketch-bounce 3s ease-in-out infinite;
+}
+
+.animate-stamp-slam {
+  animation: stamp-slam 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Hover physics ONLY on hover-capable devices */
+@media (hover: hover) {
+  .sketch-btn-hover:hover {
+    transform: translate(2px, 2px);
+  }
+  .sketch-btn-pink:hover {
+    background: #EF3D8B !important;
+  }
+  .sketch-btn-blue:hover {
+    background: #61D0F0 !important;
+  }
+  .sketch-btn-green:hover {
+    background: #B5ED79 !important;
+  }
+  .sketch-btn-yellow:hover {
+    background: #FFE26F !important;
+  }
+  .sketch-jiggle-hover:hover {
+    animation: sketch-jiggle 0.28s ease-in-out;
+  }
+  .sketch-footer-link:hover {
+    text-decoration: line-through;
+    text-decoration-thickness: 2px;
+    text-decoration-color: #EF3D8B;
+  }
+}
+
+/* Active pressed-flat physics on all devices */
+.sketch-btn-press:active {
+  transform: translate(4px, 4px) !important;
+  box-shadow: 0px 0px 0px 0px #2d2d2d !important;
+}
+
+/* Wavy underline for active navigation */
+.wavy-underline {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #EF3D8B;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 5px;
+}
+
+/* Safe area bottom padding */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-sketch-bounce,
+  .animate-stamp-slam,
+  .animate-sheet-up,
+  .sketch-jiggle-hover:hover {
+    animation: none !important;
+    transition: none !important;
+  }
+  .animate-stamp-slam {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+/* Custom subtle scrollbar for inner containers */
+.sketch-scroll::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.sketch-scroll::-webkit-scrollbar-track {
+  background: #FFFEF3;
+}
+.sketch-scroll::-webkit-scrollbar-thumb {
+  background: #E0E8FA;
+  border: 2px solid #2d2d2d;
+  border-radius: 12px;
+}
+
+/* Print stylesheet for A4 Campaign Report */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    background-image: none !important;
+    color: #2d2d2d !important;
+    font-size: 11pt !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #FFFFFF !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
